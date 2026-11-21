@@ -135,7 +135,7 @@ main{
 	}
 
 	>section{
-		&:not(:nth-child(2)){
+		&:not(.preview){
 			margin-inline:calc(var(--block-space)*2);
 			margin-block-end: calc(var(--block-space)*3);
 			background: var(--block-color-light);
@@ -147,23 +147,49 @@ main{
 			padding-block: calc(var(--block-space)*2);
 			}
 		}
+	}
 
-		&:nth-child(2){
-			display:flex;
-			flex-direction: column;
-			justify-content: center;
+	.preview{
+			display: grid;
+			justify-items: center;
 			margin-block-end: calc(var(--block-space)*2);
 
-			p{
-				font-size: var(--text-size);
-				font-family: var(--display-font);
-				font-weight: 500;
+			>section{
+				display: grid;
+				grid-template-rows: auto auto auto;
+				justify-items: center;
 				background-color: var(--block-color-light);
-				color: var(--text-color);
-				padding-inline:var(--inline-space);
-				padding-block: calc(var(--block-space));
-				text-align: center;
-				width:fit-content;
+				margin-block-end: calc(var(--block-space)*3);
+
+				>section{
+					display:flex;
+					justify-content: center;
+					gap: var(--gap);
+
+					h3{
+						margin: 0;
+					}
+				}
+
+				/* I want to make a preview screen that shows the other pages */
+				/* I asked Claude how to do it, and the I learned 'iframe' from the MDN link that claude offer. */
+				/* The claude chat link: https://claude.ai/share/2aac3bf1-230c-433e-bda4-bc8a4abe82f9 */
+				iframe{
+					background-color: var(--block-color-light);
+					border: 0.2rem solid var(--bg-color);
+					inline-size: 25rem;
+					block-size: 25rem;
+					transform: scale(0.8);
+				}
+
+				a{
+					font-size: var(--text-size);
+					font-family: var(--display-font);
+					color: var(--text-color);
+					background-color: var(--bg-color);
+					padding: var(--block-space);
+					margin-block-end: calc(var(--block-space)*3);
+				}
 			}
 
 			.button{
@@ -172,69 +198,33 @@ main{
 				font-weight: bold;
 			}
 
-			section{
-				display: flex;
-				flex-direction: row;
-				justify-content: center;
-			}
-		}
-	}
 
-	nav{
-		margin-block-end: calc(var(--block-space)*2);
-
-		.form,.voice,.system{
-			p{
-				font-size: var(--h2-size);
-				font-weight: 600;
-				margin: 0;
-				padding-inline:calc(var(--inline-space)/1.5);
-				padding-block:calc(var(--block-space)*1.8);
-				min-width:3.8rem;
-				text-align: center;
-				background-color: var(--block-color-light);
-			}
 		}
-	}
 
 }
 
 @media screen and (width > 750px) {
 	main{
-		>section{
-			&:nth-child(2){
-				display: grid;
-				grid-template-columns: repeat(3, 1fr);
+		.preview{
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
 
-				p{
+			>section{
+				display: grid;
+				grid-template-rows: repeat(3, auto);
+
+
+				h3{
 					color: var(--block-color-light);
 					background-color: var(--text-color);
 				}
 			}
 
-			.button{
-				display: none;
-			}
 		}
 
-		nav{
-			ol{
-				display: grid;
-				grid-template-columns: repeat(3, 1fr);
-
-				li{
-					width: 9rem;
-					justify-self:center;
-
-					p{
-						&:hover{
-						color: var(--block-color-light);
-						background-color: var(--text-color);
-					}
-					}
-				}
-			}
+		.button{
+			display: none;
 		}
+
 	}
 }
-
