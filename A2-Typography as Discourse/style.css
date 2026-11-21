@@ -3,6 +3,16 @@ nav{
 		background-color: var(--text-color);
 		color:var(--block-color-light);
 	}
+
+	ol{
+		li{
+			&:hover{
+				color: var(--block-color-light);
+				background-color: var(--text-color);
+
+			}
+		}
+	}
 }
 
 header{
@@ -71,6 +81,14 @@ header{
 			justify-content: end;
 		}
 	}
+
+	.voice{
+			gap: var(--gap);
+
+			h2{
+				width: 3rem;
+			}
+		}
 }
 
 main{

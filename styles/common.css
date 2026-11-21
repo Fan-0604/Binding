@@ -13,7 +13,7 @@
 
 	/* size */
 	--h1-size:2.4rem;
-	--h2-size: calc(var(--h1-size)/1.6);
+	--h2-size: calc(var(--h1-size)/1.8);
 	--h3-size: calc(var(--h1-size)/2);
 	--text-size: calc(var(--h1-size)/2);
 	--quote-size: calc(var(--h1-size)/1.2);
@@ -133,7 +133,8 @@ header{
 			font-weight: 400;
 			color: var(--block-color-light);
 			padding-block:var(--block-space);
-			padding-inline:var(--inline-space);
+			padding-inline:calc(var(--inline-space)/1.4);
+			text-align: center;
 			background-color: var(--block-color-mid);
 			margin-block-end: Var(--gap);
 		}
@@ -269,6 +270,12 @@ footer{
 
 @media screen and (width > 500px){
 	nav{
+		padding-inline: calc(var(--inline-space)*2);
+
+		ol {
+			gap: calc(Var(--gap)*2);
+		}
+
 		.num{
 			display: none;
 		}
@@ -279,11 +286,11 @@ footer{
 
 	blockquote{
 		header{
-		display: grid;
-		grid-template-columns: repeat(3,1fr);
-		grid-template-areas:
-			'webname . credit '
-			'title title title';
+			display: grid;
+			grid-template-columns: repeat(3,1fr);
+			grid-template-areas:
+				'webname . credit '
+				'title title title';
 		}
 	}
 }

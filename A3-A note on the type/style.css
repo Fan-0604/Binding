@@ -8,6 +8,16 @@ nav{
 		background-color: var(--text-color);
 		color:var(--block-color-light);
 	}
+
+	ol{
+		li{
+			&:hover{
+				color: var(--block-color-light);
+				background-color: var(--text-color);
+
+			}
+		}
+	}
 }
 
 header{
@@ -25,7 +35,7 @@ header{
 			gap: var(--cell-gap);
 			width: fit-content;
 
-			
+
 
 			> section{
 				display: grid;
@@ -46,6 +56,14 @@ header{
 					font-weight: bold;
 					text-align: center;
 				}
+			}
+	}
+
+	.system{
+			gap: var(--gap);
+
+			h2{
+				width: 3rem;
 			}
 		}
 }
