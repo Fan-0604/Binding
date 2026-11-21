@@ -5,39 +5,43 @@
 
 	/* color */
 	--bg-color:#ffb833;
-	--text-color:#276ae4;
+	--text-color:#171717;
 	--block-color-light:#fff0d4;
-	--block-color-mid:rgb(97, 123, 230);
+	--block-color-mid:rgb(19, 19, 19);
 	--block-color-dark:#1e3070;
 	--link:#ffa600;
 
 	/* size */
-	--h1-size:4rem;
-	--h2-size:1.2rem;
-	--h3-size:1.1rem;
-	--text-size:1.2rem;
-	--quote-size:2rem;
+	--h1-size:2.4rem;
+	--h2-size: calc(var(--h1-size)/1.6);
+	--h3-size: calc(var(--h1-size)/2);
+	--text-size: calc(var(--h1-size)/2);
+	--quote-size: calc(var(--h1-size)/1.2);
 
 	/* space */
 	--block-space:0.7rem;
 	--inline-space:calc(var(--block-space)*2);
+	--gap:0.5rem;
 }
+
 
 body{
 	background-color: var(--bg-color);
 	color:var(--text-color);
+	margin-block: Var(--gap);
 
 	h3{
 		font-family: var(--display-font);
 		font-size: var(--h3-size);
 		font-weight: 500;
-		color: var(--text-color);
+		color: var(--block-color-light);
 		padding-block:var(--block-space);
 		padding-inline:var(--inline-space);
-		background-color: var(--block-color-light);
-		box-shadow: inset 0 0 0.2rem var(--block-color-dark);
+		background-color: var(--text-color);
+		margin-inline-start: Var(--gap);
 		position:sticky;
-		top:4.1rem;
+		/* top:4.1rem; */
+		top: 0rem;
 		width: fit-content;
 	}
 }
@@ -54,7 +58,6 @@ blockquote{
 
 	&:nth-child(1){
 		background-color: var(--block-color-mid);
-		box-shadow: inset 0 0 0.3rem var(--block-color-dark);
 		padding: var(--inline-space);
 		margin-inline: 0;
 	}
@@ -67,7 +70,6 @@ em{
 	white-space: nowrap;
 	background-color: var(--bg-color);
 	color:var(--block-color-light);
-	box-shadow: inset 0 0 0.2rem #c07d00;
 }
 
 strong{
@@ -76,17 +78,19 @@ strong{
 
 
 nav{
-	background-color: var(--bg-color);
 	font-family: var(--display-font);
 	font-size: var(--h3-size);
 	font-weight: 500;
 	width: 100%;
-	position: sticky;
+	/* position: sticky;
 	top:0;
-	z-index: 100;
+	z-index: 100; */
+	padding-inline: Var(--gap);
 
 	ol {
 		display: flex;
+		gap: Var(--gap);
+
 	}
 
 	.home,.article-1,.article-2,.article-3{
@@ -95,7 +99,6 @@ nav{
 		text-align: center;
 		background-color: var(--block-color-light);
 		color: var(--text-color);
-		box-shadow: inset 0 0 0.2rem var(--block-color-mid);
 	}
 
 	.name{
@@ -108,42 +111,46 @@ nav{
 
 header{
 	font-family: var(--display-font);
+	margin-block-start: Var(--gap);
 
 	section{
 		h1{
+			margin-inline:var(--gap);
 			font-size: var(--h1-size);
+			font-weight: 600;
 			text-transform: uppercase;
-			color: var(--text-color);
-			padding-block: calc(var(--block-space)*2);
-			padding-inline: calc(var(--block-space)*2.1);
-			background-color: var(--block-color-light);
-			box-shadow: inset 0 0 0.3rem var(--block-color-mid);
+			color: var(--block-color-light);
+			padding-block: calc(var(--block-space)*1.7);
+			padding-inline: calc(var(--block-space)*1.7);
+			background-color: var(--text-color);
 			width: fit-content;
+			box-sizing: border-box;
+			margin-block-end: Var(--gap);
 		}
 
 		h2{
 			font-size: var(--h2-size);
+			font-weight: 400;
 			color: var(--block-color-light);
 			padding-block:var(--block-space);
 			padding-inline:var(--inline-space);
 			background-color: var(--block-color-mid);
-			box-shadow: inset 0 0 0.2rem var(--block-color-dark);
+			margin-block-end: Var(--gap);
 		}
 
 		h3{
 			background-color: var(--block-color-mid);
-			box-shadow: inset 0 0 0.2rem var(--text-color);
 		}
 	}
 
 }
 
 main{
-	background-color: var(--block-color-light);
 	line-height: calc(var(--text-size)*1.2);
 
 	article{
 		section{
+			background-color: var(--block-color-light);
 			margin-block-start:calc(var(--block-space)*4);
 
 			h3{
@@ -164,7 +171,6 @@ main{
 				padding-inline: calc(var(--inline-space)/1.2);
 				padding-block: calc(var(--inline-space)*0.8);
 				background-color: var(--block-color-mid);
-				box-shadow: inset 0 0 0.3rem var(--block-color-dark);
 				margin-inline:0;
 				width:fit-content;
 			}
@@ -183,7 +189,7 @@ main{
 
 
 	details{
-		/* margin-block-end:calc(var(--block-space)*3); */
+		/* background-color: var(--block-color-light); */
 
 		summary{
 			position:sticky;
@@ -211,6 +217,12 @@ main{
 }
 
 footer{
+	margin-inline: Var(--gap);
+
+	.cream{
+		background-color: var(--text-color);
+	}
+
 	section{
 		font-size: var(--h2-size);
 		font-family: var(--display-font);
@@ -219,7 +231,6 @@ footer{
 
 		p{
 			background-color: var(--block-color-mid);
-			box-shadow: inset 0 0 0.2rem var(--block-color-dark);
 			padding-inline: calc(var(--inline-space)/1.3);
 			padding-block: var(--block-space);
 			width: fit-content;
@@ -227,13 +238,18 @@ footer{
 		}
 
 		&:nth-child(1){
+			display:flex;
 			justify-content: start;
 		}
 
 		&:nth-child(2){
+			display:flex;
 			justify-content: end;
 		}
 
+		&.and{
+			background-color: var(--block-color-light);
+		}
 	}
 
 	a{
@@ -247,7 +263,6 @@ footer{
 		padding-inline:var(--inline-space);
 		padding-block:calc(var(--block-space)*1.6);
 		background-color: var(--block-color-light);
-		box-shadow: inset 0 0 0.2rem var(--block-color-mid);
 		width: fit-content;
 	}
 }

@@ -1,13 +1,22 @@
+nav{
+	.article-2{
+		background-color: var(--text-color);
+		color:var(--block-color-light);
+	}
+}
+
 header{
 	section{
 		&:not(:nth-child(2)){
 			display:flex;
 			justify-content: start;
+			margin-inline: var(--gap);
 		}
 
 		&:nth-child(2){
 			display:flex;
 			flex-direction: column;
+
 
 			.left{
 				align-self: flex-start;
@@ -17,9 +26,43 @@ header{
 				align-self: flex-end;
 			}
 
-			section{
+			&:nth-child(2){
 				display:flex;
-				flex-direction: row;
+				flex-direction: column;
+				align-items: flex-start;
+
+				.shape{
+					letter-spacing: 0.2rem;
+				}
+
+				section{
+					flex-direction: row;
+
+					&:nth-child(2),&:nth-child(4){
+						flex-direction: column;
+					}
+
+					&:nth-child(3){
+						h1{
+							color: var(--block-color-light);
+							background-color: var(--text-color);
+
+						}
+					}
+
+					h1{
+						font-size: calc(var(--h1-size)/1.2);
+						font-weight: bold;
+						color: var(--text-color);
+						background-color: var(--block-color-light);
+						margin-inline-end: 0;
+						min-width: 4.1rem;
+						max-width: 4.1rem;
+						padding-inline:0;
+						text-align: center;
+
+					}
+				}
 			}
 		}
 
@@ -33,8 +76,7 @@ header{
 main{
 	article{
 		h3{
-				background-color: var(--bg-color);
-				box-shadow: inset 0 0 0.2rem #c07d00;
+				background-color: var(--text-color);
 			}
 
 		p{
