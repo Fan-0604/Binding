@@ -207,12 +207,15 @@ main{
 	main{
 		.preview{
 			display: grid;
-			grid-template-columns: repeat(3, 1fr);
+
+			/* I want the 'card' which is the preview screen can auto move to next row when the screen narrow down */
+			/* because when the width of scr smaller than 25rem, the grid inside the preview scr will be messy */
+			/* https://claude.ai/share/c2ed4cc8-3118-4476-8d9e-8cf067e59e63 */
+			grid-template-columns: repeat(auto-fit, minmax(25rem, 1fr));
+			gap: calc(var(--block-space)*2);
 
 			>section{
-				display: grid;
-				grid-template-rows: repeat(3, auto);
-
+				margin-block-end: 0;
 
 				h3{
 					color: var(--block-color-light);
