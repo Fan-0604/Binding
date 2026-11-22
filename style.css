@@ -135,17 +135,54 @@ main{
 	}
 
 	>section{
-		&:not(.preview){
+		&:not(.preview,.intro){
 			margin-inline:calc(var(--block-space)*2);
 			margin-block-end: calc(var(--block-space)*3);
 			background: var(--block-color-light);
 
+
 			p{
-			font-size: var(--text-size);
-			font-family: var(--display-font);
-			padding-inline:var(--inline-space);
-			padding-block: calc(var(--block-space)*2);
+				color: var(--text-color);
+				font-size: var(--text-size);
+				font-family: var(--display-font);
+				padding-inline:var(--inline-space);
+				line-height: 1.8rem;
 			}
+		}
+	}
+
+	.about{
+		min-width: 22rem; /* When the viewport is narrower than 390px, this section is no centered. So I set a min-width to keeps it stays centered.*/
+
+		p{
+			padding-block: calc(var(--block-space)*2);
+		}
+	}
+
+
+	.colophon{
+		>section{
+			display:grid;
+			grid-template-rows: repeat(2, 1fr);
+			padding-block-start: calc(var(--block-space)*2);
+			padding-block-end: var(--block-space);
+
+			p{
+				&:nth-child(1){
+					background: var(--text-color);
+					color: var(--block-color-light);
+					width: fit-content;
+					margin-inline: var(--inline-space);
+					padding: var(--inline-space);
+				}
+
+				&:nth-child(2){
+					font-weight: 500;
+					margin-block-start: calc(var(--block-space)*2);
+				}
+			}
+
+
 		}
 	}
 
@@ -204,7 +241,90 @@ main{
 }
 
 @media screen and (width > 750px) {
+	header{
+		align-items: flex-start;
+		margin-inline-start: calc(var(--inline-space)*4);
+
+		section{
+			grid-template-columns: repeat(9, var(--cell-size));
+		}
+
+		.in{
+			grid-template-rows: repeat(2, var(--cell-size));
+
+			>:nth-child(1){
+				grid-column: 3;
+				grid-row: 1;
+			}
+
+			>:nth-child(2){
+				grid-column: 3;
+				grid-row: 2;
+			}
+
+			p{
+				grid-column-start: 4;
+				grid-column-end: 9;
+				grid-row-start: 1;
+				grid-row-end: 3;
+				align-self: center;
+				padding-inline: 3rem;
+				font-size: calc(var(--text-size)*1.2);
+				font-weight: bold;
+				line-height: 1.4;
+			}
+		}
+
+		.motion{
+			grid-template-rows: repeat(3, var(--cell-size));
+
+			>:nth-child(1){
+				grid-column: 3;
+				grid-row: 1;
+			}
+
+			>:nth-child(2){
+				grid-column: 4;
+				grid-row: 1;
+			}
+			>:nth-child(3){
+				grid-column: 4;
+				grid-row: 2;
+			}
+
+			>:nth-child(4){
+				grid-column: 5;
+				grid-row: 2;
+			}
+
+			>:nth-child(5){
+				grid-column: 5;
+				grid-row: 3;
+			}
+
+			>:nth-child(6){
+				grid-column: 6;
+				grid-row: 3;
+			}
+		}
+	}
+
 	main{
+		.colophon{
+			padding-block-end: calc(var(--block-space)*2);
+
+			>section{
+				grid-template-rows: none;
+				grid-template-columns: repeat(2, 1fr);
+
+				p{
+					&:nth-child(2){
+						margin-block-start: 0;
+					}
+				}
+			}
+		}
+
 		.preview{
 			display: grid;
 
@@ -220,6 +340,15 @@ main{
 				h3{
 					color: var(--block-color-light);
 					background-color: var(--text-color);
+				}
+
+				a{
+					padding-inline: var(--inline-space);
+
+					&:hover{
+						background-color: var(--text-color);
+						color: var(--block-color-light);
+					}
 				}
 			}
 

@@ -14,7 +14,6 @@ nav{
 			&:hover{
 				color: var(--block-color-light);
 				background-color: var(--text-color);
-
 			}
 		}
 	}
