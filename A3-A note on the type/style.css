@@ -20,15 +20,6 @@ nav{
 }
 
 header{
-	.h2{
-		display:flex;
-		justify-content: end;
-		margin-inline: var(--gap);
-		margin-block-start: var(--block-space);
-		gap: var(--gap);
-	}
-
-
 	#start-point{
 		display: grid;
 		grid-auto-rows: var(--cell);
@@ -44,7 +35,7 @@ header{
 			background: repeating-linear-gradient(
 				to right,
 				var(--block-color-light) 0 var(--cell),
-				transparent var(--cell) calc(var(--cell) + var(--gap))
+				transparent var(--cell) calc(var(--cell) + var(--cell-gap))
 			);
 
 			h1{
@@ -94,26 +85,4 @@ main{
 .italic{
 	font-style: italic;
 	font-family: var(--special-font);
-}
-
-@media screen and (width > 900px){
-	body{
-		display:grid;
-		grid-template-columns: auto 1fr;
-		align-items: start;
-	}
-
-	nav{
-		grid-column: 1 / -1;
-	}
-
-	footer{
-		grid-column: 2;
-		margin-inline: 3.3rem;
-	}
-
-	header{
-		position: sticky;
-		inset-block-start: 7rem;
-	}
 }

@@ -16,14 +16,6 @@ nav{
 }
 
 header{
-
-	.credit{
-		display:flex;
-		justify-content: start;
-		margin-inline: var(--gap);
-		gap: var(--gap);
-	}
-
 	#start-point{
 		display:flex;
 		flex-direction: column;
@@ -105,8 +97,3 @@ main{
 
 	}
 }
-
-
-
-
-
