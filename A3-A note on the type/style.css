@@ -20,51 +20,48 @@ nav{
 }
 
 header{
-	section{
-		&:not(:nth-child(2)){
-			display:flex;
-			justify-content: end;
-			margin-inline: var(--gap);
-		}
+	.h2{
+		display:flex;
+		justify-content: end;
+		margin-inline: var(--gap);
+		margin-block-start: var(--block-space);
+		gap: var(--gap);
 	}
 
-	> section:nth-child(2){
+
+	#start-point{
+		display: grid;
+		grid-auto-rows: var(--cell);
+		gap: var(--cell-gap);
+		width: fit-content;
+
+		section{
 			display: grid;
-			grid-auto-rows: var(--cell);
+			grid-template-columns: repeat(4, var(--cell));
 			gap: var(--cell-gap);
-			width: fit-content;
+			margin-inline: var(--gap);
 
+			background: repeating-linear-gradient(
+				to right,
+				var(--block-color-light) 0 var(--cell),
+				transparent var(--cell) calc(var(--cell) + var(--gap))
+			);
 
-
-			> section{
+			h1{
+				width: var(--cell);
+				height: var(--cell);
+				margin: 0;
+				padding: 0;
 				display: grid;
-				grid-template-columns: repeat(4, var(--cell));
-				gap: var(--cell-gap);
-				margin-inline: var(--gap);
-
-				h1{
-					width: var(--cell);
-					height: var(--cell);
-					margin: 0;
-					padding: 0;
-					display: grid;
-					place-items: center;
-					background-color: var(--text-color);
-					color: var(--block-color-light);
-					font-size: calc(var(--h1-size)/1.2);
-					font-weight: bold;
-					text-align: center;
-				}
-			}
-	}
-
-	.system{
-			gap: var(--gap);
-
-			h2{
-				width: 3rem;
+				place-items: center;
+				background-color: var(--text-color);
+				color: var(--block-color-light);
+				font-size: calc(var(--h1-size)/1.2);
+				font-weight: bold;
+				text-align: center;
 			}
 		}
+	}
 }
 
 main{
@@ -97,4 +94,26 @@ main{
 .italic{
 	font-style: italic;
 	font-family: var(--special-font);
+}
+
+@media screen and (width > 900px){
+	body{
+		display:grid;
+		grid-template-columns: auto 1fr;
+		align-items: start;
+	}
+
+	nav{
+		grid-column: 1 / -1;
+	}
+
+	footer{
+		grid-column: 2;
+		margin-inline: 3.3rem;
+	}
+
+	header{
+		position: sticky;
+		inset-block-start: 7rem;
+	}
 }

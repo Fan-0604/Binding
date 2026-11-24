@@ -16,79 +16,72 @@ nav{
 }
 
 header{
-	section{
-		&:not(:nth-child(2)){
-			display:flex;
-			justify-content: start;
-			margin-inline: var(--gap);
+
+	.credit{
+		display:flex;
+		justify-content: start;
+		margin-inline: var(--gap);
+		gap: var(--gap);
+	}
+
+	#start-point{
+		display:flex;
+		flex-direction: column;
+
+
+		.left{
+			align-self: flex-start;
+		}
+
+		.right{
+			align-self: flex-end;
 		}
 
 		&:nth-child(2){
 			display:flex;
 			flex-direction: column;
+			align-items: flex-start;
 
-
-			.left{
-				align-self: flex-start;
+			.shape{
+				letter-spacing: 0.2rem;
 			}
 
-			.right{
-				align-self: flex-end;
-			}
+			section{
+				flex-direction: row;
 
-			&:nth-child(2){
-				display:flex;
-				flex-direction: column;
-				align-items: flex-start;
-
-				.shape{
-					letter-spacing: 0.2rem;
+				&:nth-child(2),&:nth-child(4){
+					flex-direction: column;
 				}
 
-				section{
-					flex-direction: row;
-
-					&:nth-child(2),&:nth-child(4){
-						flex-direction: column;
-					}
-
-					&:nth-child(3){
-						h1{
-							color: var(--block-color-light);
-							background-color: var(--text-color);
-
-						}
-					}
-
+				&:nth-child(3){
 					h1{
-						font-size: calc(var(--h1-size)/1.2);
-						font-weight: bold;
-						color: var(--text-color);
-						background-color: var(--block-color-light);
-						margin-inline-end: 0;
-						min-width: 4.1rem;
-						max-width: 4.1rem;
-						padding-inline:0;
-						text-align: center;
+						color: var(--block-color-light);
+						background-color: var(--text-color);
 
 					}
 				}
-			}
-		}
 
-		&:last-child{
-			display:flex;
-			justify-content: end;
+				h1{
+					font-size: calc(var(--h1-size)/1.2);
+					font-weight: bold;
+					color: var(--text-color);
+					background-color: var(--block-color-light);
+					margin-inline-end: 0;
+					min-width: 4.1rem;
+					max-width: 4.1rem;
+					padding-inline:0;
+					text-align: center;
+
+				}
+			}
 		}
 	}
 
-	.voice{
-			gap: var(--gap);
+	&:last-child{
+		display:flex;
+		justify-content: end;
+	}
 
-			h2{
-				width: 3rem;
-			}
-		}
 }
 
 main{
