@@ -90,15 +90,44 @@ nav{
 	ol {
 		display: flex;
 		gap: Var(--gap);
+		align-items: stretch;
 
 	}
 
-	.home,.article-1,.article-2,.article-3{
+	.home {
+		flex: 1;
+		min-inline-size: 4rem;
+		position: relative;
+
+
+		a {
+			position: absolute;
+			inset: 0;
+		}
+
+		svg {
+			display: block;
+			inline-size: 100%;
+			block-size: 100%;
+
+			.light {
+				fill: var(--block-color-light);
+			 }
+
+			.dark  {
+				fill: var(--text-color);
+			}
+		}
+	}
+
+	.article-1,.article-2,.article-3{
 		padding-block:calc(var(--block-space)*2);
-		flex:1;
 		text-align: center;
 		background-color: var(--block-color-light);
 		color: var(--text-color);
+		flex: none;
+		inline-size: 5rem;
+
 	}
 
 	.name{
@@ -300,77 +329,6 @@ footer{
 		}
 	}
 }
-
-
-@media screen and (width > 900px){
-	body{
-		display:grid;
-		grid-template-columns: auto 1fr;
-		align-items: start;
-
-		h3{
-			top:7rem;
-		}
-	}
-
-
-	blockquote{
-		margin-block-start: 0; /* override the margin from mobile css */
-	}
-
-	main{
-		margin-block-start: var(--block-space);
-
-		.credit{
-			zoom: 1.25;
-			margin-block-start: 0;
-			margin-inline: 0;
-
-			h1{
-				margin-block-end: calc(var(--block-space)*2);
-			}
-
-			h2{
-				padding-block-end: calc(var(--block-space)/1.5);
-			}
-		}
-
-		article{
-			h3{
-				margin-inline-start: var(--inline-space);
-			}
-		}
-	}
-
-	nav{
-		grid-column: 1 / -1;
-		padding-block: calc(Var(--block-space)*2);
-	}
-
-	header{
-		position: sticky;
-		inset-block-start: 7rem;
-
-		.credit{
-				justify-content: start;
-				zoom: 1.2;
-			}
-
-		#start-point{
-			zoom: 1.25;
-		}
-
-	}
-
-	footer{
-		grid-column: 2;
-		margin-inline: 3.3rem;
-	}
-}
-
-
-
-
 
 
 /* I want to testing the darkmode version */
