@@ -65,24 +65,24 @@ main{
 	}
 }
 
-@media screen and (width > 900px){
+@media screen and (width > 1050px){
 	body{
 		display:grid;
 		grid-template-columns: auto 1fr;
 		align-items: start;
+		margin-block: 0;
 
 		h3{
-			top:7rem;
+			top: 7rem;
 		}
 	}
-
 
 	blockquote{
 		margin-block-start: 0; /* override the margin from mobile css */
 	}
 
 	main{
-		margin-block-start: var(--block-space);
+		margin-block-start: calc(var(--block-space)*1.5);
 
 		.credit{
 			zoom: 1.25;
@@ -90,6 +90,8 @@ main{
 			margin-inline: 0;
 
 			h1{
+				font-size: calc(var(--h1-size)/1.1);
+				padding-block-end: calc(var(--block-space)*2.4);
 				margin-block-end: calc(var(--block-space)*2);
 			}
 
@@ -107,7 +109,7 @@ main{
 
 	nav{
 		grid-column: 1 / -1;
-		padding-block: calc(Var(--block-space)*2);
+		padding-block: calc(Var(--block-space)*2.5);
 
 		.home {
 			margin-inline-end: auto;
@@ -115,7 +117,7 @@ main{
 
 		.article-1,.article-2,.article-3{
 			flex: none;
-			inline-size: 12rem;
+			inline-size: 15rem;
 		}
 	}
 
@@ -132,10 +134,28 @@ main{
 			zoom: 1.25;
 		}
 
+		.top-desktop {
+			display: flex;
+			font-family: var(--display-font);
+			font-size: calc(var(--h1-size)/1.8);
+			font-weight: 600;
+			text-transform: uppercase;
+			color: var(--text-color);
+			background-color: var(--block-color-light);
+			padding-inline: var(--inline-space);
+			padding-block: calc(var(--block-space)*1.6);
+			inline-size: fit-content;
+			margin-block-start: var(--block-space);
+			margin-inline-start: var(--gap);
+		}
 	}
 
 	footer{
 		grid-column: 2;
 		margin-inline: 3.3rem;
+
+		.top-mobile{
+			display: none;
+		}
 	}
 }

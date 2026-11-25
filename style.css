@@ -214,8 +214,6 @@ main{
 				/* I asked Claude how to do it, and the I learned 'iframe' from the MDN link that claude offer. */
 				/* The claude chat link: https://claude.ai/share/2aac3bf1-230c-433e-bda4-bc8a4abe82f9 */
 				iframe{
-					background-color: var(--block-color-light);
-					border: 0.6rem solid var(--bg-color);
 					inline-size: 25rem;
 					block-size: 26rem;
 					transform: scale(0.8);
@@ -231,14 +229,6 @@ main{
 					margin-block-end: calc(var(--block-space)*3);
 				}
 			}
-
-			.button{
-				background-color: var(--text-color);
-				color: var(--block-color-light);
-				font-weight: bold;
-			}
-
-
 		}
 
 }

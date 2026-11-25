@@ -39,7 +39,7 @@ body{
 		background-color: var(--text-color);
 		margin-inline-start: Var(--gap);
 		position:sticky;
-		top:5.6rem;
+		top: 4.5rem;
 		width: fit-content;
 	}
 }
@@ -85,7 +85,7 @@ nav{
 	z-index: 100;
 	padding-inline: Var(--gap);
 	background-color: var(--bg-color);
-	padding-block: Var(--block-space);
+	padding-block: Var(--gap);
 
 	ol {
 		display: flex;
@@ -121,7 +121,7 @@ nav{
 	}
 
 	.article-1,.article-2,.article-3{
-		padding-block:calc(var(--block-space)*2);
+		padding-block:calc(var(--block-space)*1.5);
 		text-align: center;
 		background-color: var(--block-color-light);
 		color: var(--text-color);
@@ -157,6 +157,10 @@ header{
 			box-sizing: border-box;
 			margin-block-end: Var(--gap);
 		}
+	}
+
+	.top-desktop {
+		display: none;
 	}
 }
 
@@ -316,6 +320,11 @@ footer{
 
 	nav{
 		padding-inline: calc(var(--inline-space)*2);
+
+		.article-1,.article-2,.article-3{
+			flex: none;
+			inline-size: 8rem;
+		}
 
 		ol {
 			gap: calc(Var(--gap)*2);
