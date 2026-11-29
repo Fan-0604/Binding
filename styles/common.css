@@ -67,7 +67,7 @@ em{
 	padding-inline: 0.4rem;
 	white-space: nowrap;
 	background-color: var(--bg-color);
-	color:var(--block-color-light);
+	color:var(--text-color);
 }
 
 strong{

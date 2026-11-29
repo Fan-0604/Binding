@@ -56,9 +56,20 @@ main{
 			padding-block:var(--block-space);
 			line-height: 1.9rem;
 
+			&.display{
+				font-family: var(--display-font);
+				font-size: calc(var(--h1-size)*1.2);
+				font-weight: bold;
+				text-transform: uppercase;
+				line-height: 5rem;
+			}
+
 			a{
-				color: var(--link);
 				text-decoration: underline;
+
+				&:hover{
+					color: var(--link);
+				}
 			}
 		}
 
@@ -103,6 +114,13 @@ main{
 		article{
 			h3{
 				margin-inline-start: var(--inline-space);
+			}
+
+			p{
+				&.display{
+				font-size: calc(var(--h1-size)*2);
+				line-height: 7rem;
+			}
 			}
 		}
 	}
