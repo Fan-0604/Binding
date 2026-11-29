@@ -46,6 +46,9 @@ header{
 		inline-size: calc(var(--cell-size) * 3.5);
 		block-size: calc(var(--cell-size) * 2.5);
 
+		/* I used nagative margin to pulls the next section up to cancel the empty space at the bottom of the gif */
+		margin-block-end: -1.5rem;
+
 		img{
 			grid-column: 1 / -1;
 			grid-row: 1 / -1;
