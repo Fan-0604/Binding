@@ -230,6 +230,7 @@ main{
 
 	#Appendix{
 		background-color: var(--block-color-light);
+		padding-block-end: var(--gap);
 
 		h3{
 			position:sticky;
@@ -239,7 +240,6 @@ main{
 		}
 
 		ul{
-			text-decoration: underline;
 			margin-block:calc(var(--block-space)*2);
 		}
 
@@ -249,13 +249,16 @@ main{
 			line-height: 2rem;
 			padding-inline:var(--inline-space);
 			padding-block-end:calc(var(--block-space)/1.8);
+			text-decoration: underline;
+
+			&:hover{
+				color: var(--bg-color);
+			}
 		}
 	}
 }
 
 footer{
-	margin-inline: Var(--gap);
-
 	.cream{
 		background-color: var(--text-color);
 	}
@@ -311,8 +314,6 @@ footer{
 
 	main{
 		margin-inline: calc(var(--inline-space)*2);
-
-
 	}
 
 	nav{
@@ -333,6 +334,11 @@ footer{
 		.name{
 			display: inline;
 		}
+	}
+
+	footer{
+		margin-inline: calc(Var(--inline-space)*1.8);
+		zoom: 1.1;
 	}
 }
 

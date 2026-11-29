@@ -58,11 +58,20 @@ main{
 			line-height: 1.9rem;
 
 			a{
-				color: var(--link);
 				text-decoration: underline;
+
+				&:hover{
+					color: var(--link);
+				}
 			}
 		}
 
+	}
+}
+
+@media screen and (width > 500px){
+	header{
+		zoom:1.25;
 	}
 }
 
@@ -132,10 +141,6 @@ main{
 				zoom: 1.2;
 			}
 
-		#start-point{
-			zoom: 1.25;
-		}
-
 		.top-desktop {
 			display: flex;
 			font-family: var(--display-font);
@@ -154,7 +159,7 @@ main{
 
 	footer{
 		grid-column: 2;
-		margin-inline: 3.3rem;
+		margin-inline: 2.55rem;
 
 		.top-mobile{
 			display: none;

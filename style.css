@@ -151,16 +151,7 @@ main{
 		}
 	}
 
-	.about{
-		min-width: 22rem; /* When the viewport is narrower than 390px, this section is no centered. So I set a min-width to keeps it stays centered.*/
-
-		p{
-			padding-block: calc(var(--block-space)*2);
-		}
-	}
-
-
-	.colophon{
+	.colophon,.about{
 		min-width: 22rem;
 
 		>section{
@@ -185,6 +176,32 @@ main{
 			}
 
 
+		}
+	}
+
+	.colophon{
+		p{
+			&:nth-child(2){
+				line-height: 2rem;
+			}
+		}
+	}
+
+	.about{
+		p{
+			&:nth-child(2){
+				.credit{
+					display: block;
+					color: rgb(238, 154, 0);
+					padding-inline-start: calc(var(--gap)*1.4);
+					margin-block-start: 0;
+					margin-block-end: 0;
+
+					&:not(:last-child){
+						margin-block-end: var(--block-space);
+					}
+				}
+			}
 		}
 	}
 
@@ -291,7 +308,7 @@ main{
 	}
 
 	main{
-		.colophon{
+		.colophon,.about{
 			padding-block-end: calc(var(--block-space)*2);
 
 			>section{
