@@ -228,15 +228,12 @@ main{
 	}
 
 
-	details{
-		/* background-color: var(--block-color-light); */
-
-		summary{
-			position:sticky;
-			top:4.1rem;
-		}
+	#Appendix{
+		background-color: var(--block-color-light);
 
 		h3{
+			position:sticky;
+			top:4.1rem;
 			margin-block-start:calc(var(--block-space)*3);
 			z-index: 2;
 		}
