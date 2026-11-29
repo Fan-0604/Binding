@@ -152,6 +152,7 @@ main{
 	}
 
 	header{
+		margin-inline-start: calc(var(--inline-space)*1.2);
 		position: sticky;
 		inset-block-start: 7rem;
 
@@ -173,6 +174,11 @@ main{
 			inline-size: fit-content;
 			margin-block-start: var(--block-space);
 			margin-inline-start: var(--gap);
+
+			&:hover{
+				color: var(--block-color-light);
+				background-color: var(--text-color);
+			}
 		}
 	}
 
