@@ -307,42 +307,6 @@ footer{
 	}
 }
 
-@media screen and (width > 500px){
-	header{
-		margin-inline: calc(var(--inline-space)*1.2);
-		margin-block-start: 1.5rem;
-	}
-
-	main{
-		margin-inline: calc(var(--inline-space)*2);
-	}
-
-	nav{
-		padding-inline: calc(var(--inline-space)*2);
-
-		.article-1,.article-2,.article-3{
-			flex: none;
-			inline-size: 8rem;
-		}
-
-		ol {
-			gap: calc(Var(--gap)*2);
-		}
-
-		.num{
-			display: none;
-		}
-		.name{
-			display: inline;
-		}
-	}
-
-	footer{
-		margin-inline: calc(Var(--inline-space)*1.8);
-		zoom: 1.1;
-	}
-}
-
 
 /* I want to testing the darkmode version */
 /* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-color-scheme */

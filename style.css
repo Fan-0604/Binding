@@ -148,7 +148,9 @@ main{
 	}
 
 	.colophon,.about{
-		min-width: 22rem;
+
+		max-inline-size: 60rem;
+		margin-inline: auto;
 
 		>section{
 			display:grid;
@@ -206,20 +208,22 @@ main{
 			justify-items: center;
 			margin-block-end: calc(var(--block-space)*2);
 
-			>section{
-				display: grid;
-				grid-template-rows: auto auto auto;
-				justify-items: center;
+			>details{
+				inline-size: min(100%, 25rem);
 				background-color: var(--block-color-light);
-				margin-block-end: calc(var(--block-space)*3);
+				/* margin-block-end: calc(var(--block-space)*3); */
 
-				>section{
+				summary{
 					display:flex;
 					justify-content: center;
-					gap: var(--gap);
+					list-style: none;
+					cursor: pointer;
+					background-color: var(--block-color-light);
+					padding-block-end: var(--block-space);
 
 					h3{
 						margin: 0;
+						position: static;
 					}
 				}
 
@@ -227,13 +231,19 @@ main{
 				/* I asked Claude how to do it, and the I learned 'iframe' from the MDN link that claude offer. */
 				/* The claude chat link: https://claude.ai/share/2aac3bf1-230c-433e-bda4-bc8a4abe82f9 */
 				iframe{
-					inline-size: 25rem;
+					display: block;
+					/* avoid the width of the 'card' overflow the screen */
+					inline-size: 100%;
+					max-inline-size: 25rem;
 					block-size: 26rem;
+					margin-inline: auto;
 					transform: scale(0.8);
-					/* pointer-events: none; */
 				}
 
 				a{
+					display: block;
+					inline-size: fit-content;
+					margin-inline: auto;
 					font-size: var(--text-size);
 					font-family: var(--display-font);
 					color: var(--text-color);
@@ -246,14 +256,27 @@ main{
 
 }
 
-@media screen and (width > 750px) {
+@media screen and (width > 800px) {
+	body{
+		display: grid;
+		grid-template-columns: auto 1fr;
+		align-items: start;
+	}
+
 	header{
 		zoom: 1.2;
 		align-items: flex-start;
 		margin-inline-start: calc(var(--inline-space)*4);
+
+		section {
+			grid-template-columns: repeat(4, var(--cell-size));
+		}
 	}
 
 	main{
+		margin-inline-start: calc(var(--inline-space)*2);
+		margin-block:calc(var(--block-space)*5); /* align with the header*/
+
 		.colophon,.about{
 			padding-block-end: calc(var(--block-space)*2);
 
@@ -271,28 +294,14 @@ main{
 
 		.preview{
 			display: grid;
-
-			/* I want the 'card' which is the preview screen can auto move to next row when the screen narrow down */
-			/* because when the width of scr smaller than 25rem, the grid inside the preview scr will be messy */
-			/* https://claude.ai/share/c2ed4cc8-3118-4476-8d9e-8cf067e59e63 */
-			grid-template-columns: repeat(auto-fit, minmax(25rem, 1fr));
 			gap: calc(var(--block-space)*2);
 
-			>section{
+			>details{
 				margin-block-end: 0;
 
-				h3{
-					color: var(--block-color-light);
+				a:hover{
 					background-color: var(--text-color);
-				}
-
-				a{
-					padding-inline: var(--inline-space);
-
-					&:hover{
-						background-color: var(--text-color);
-						color: var(--block-color-light);
-					}
+					color: var(--block-color-light);
 				}
 			}
 
