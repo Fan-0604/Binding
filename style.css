@@ -2,6 +2,10 @@
 	--cell-size: 5.2rem;
 }
 
+html{
+	overscroll-behavior: none;
+}
+
 body{
 	background-color: var(--bg-color);
 }
@@ -266,6 +270,8 @@ main{
 		align-items: flex-start;
 		margin-inline-start: calc(var(--inline-space)*3);
 		position: sticky;
+		top: calc(var(--block-space)*3);
+
 
 		section {
 			grid-template-columns: repeat(4, var(--cell-size));
