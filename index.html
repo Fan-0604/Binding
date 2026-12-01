@@ -37,31 +37,46 @@
 		<main>
 			<section class="about">
 				<h2>✱ About</h2>
-				<p>
-					Type in Motion is an interactive typographic crossword. Its entries and clues connect three texts through shared ideas about form, voice, and system, while the letters themselves shift in size, weight, and
+
+				<!-- I want to make the content a little bit shorter in order to shows there have more info at the bottom(colophon), and I tried details and summary at first, which was not working, so I asked claude for help to add a read more toggle for the about. -->
+				<!-- https://claude.ai/share/911ea7da-3b4d-4857-9b3c-5e97091c80ee -->
+				<!--I learned label and :checked which can create a hidden checked box-->
+				<input type="checkbox" id="read-more" class="toggle">
+			<p>
+				Type in Motion is an interactive typographic crossword. Its entries and clues connect three texts through shared ideas about form, voice, and system, while the letters themselves shift in size, weight, and<span class="dots">...</span>
+				<label for="read-more" class="more">Read more</label>
+				<span class="extra">
 					color to show how type shapes the way we read. Through the relationship between visual elements and written language, typography shapes not only how information is presented, but also how it is experienced and understood.
-				</p>
+					<label for="read-more" class="less">Show less</label>
+				</span>
+			</p>
 			</section>
 
 			<section class="preview">
 				<article class="form scr">
 					<a href="A1-The Shape of Words/">
 						<h3>FORM</h3>
-						<p>Intro text for The Shape of Words.</p>
+						<p class="article">The Shape of Words</p>
+						<p>Munari explores how typography gives words a visual identity and how letterforms, spacing, and layout influence the rhythm and speed of reading.</p>
+						<p class="arrow"><span>→</span></p>
 					</a>
 				</article>
 
 				<article class="voice scr">
 					<a href="A2-Typography as Discourse/">
 						<h3>VOICE</h3>
-						<p>Intro text for Typography as Discourse.</p>
+						<p class="article">Typography as Discourse</p>
+						<p>McCoy explores how typography communicates beyond words, using visual form and structure to create meaning and invite interpretation.</p>
+						<p class="arrow"><span>→</span></p>
 					</a>
 				</article>
 
 				<article class="system scr">
 					<a href="A3-A note on the type/">
 						<h3>SYSTEM</h3>
-						<p>Intro text for A Note on the Type.</p>
+						<p class="article">A Note on the Type</p>
+						<p>Dexter Sinister examines how typography, technology, and language interact to shape the way we read and understand design.</p>
+						<p class="arrow"><span>→</span></p>
 					</a>
 				</article>
 			</section>
