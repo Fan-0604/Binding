@@ -87,12 +87,14 @@ main{
 	}
 }
 
-@media screen and (width > 800px){
+@media screen and (width > 1100px){
 	body{
 		display:grid;
-		grid-template-columns: auto 1fr;
+		grid-template-columns: var(--right-column) minmax(0,1fr);
 		align-items: start;
 		margin-block: 0;
+		max-inline-size: none;
+		margin-inline: 0;
 
 		h3{
 			top: 7rem;
@@ -107,7 +109,7 @@ main{
 	main{
 		margin-block-start: calc(var(--block-space)*1.5);
 		margin-block-end: calc(var(--block-space)*3);
-		margin-inline-start: calc(var(--inline-space)*4);
+		margin-inline-start: calc(var(--inline-space)*3.5);
 		margin-inline-end: calc(var(--inline-space)*2);
 
 		.credit{
@@ -139,10 +141,12 @@ main{
 
 	nav{
 		grid-column: 1 / -1;
-		padding-block: calc(Var(--block-space)*2.5);
 		padding-inline: calc(var(--inline-space)*2);
+		padding-block: calc(Var(--block-space)*2.5);
 
 		ol{
+			display: grid;
+			grid-template-columns: calc(var(--right-column) + var(--inline-space)*1.2 - var(--gap)) repeat(3, 1fr);
 			gap: calc(var(--gap)*2);
 		}
 
@@ -160,7 +164,7 @@ main{
 
 		.article-1,.article-2,.article-3{
 			flex: none;
-			inline-size: 17.9rem;
+			inline-size: auto;
 		}
 	}
 
