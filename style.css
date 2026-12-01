@@ -223,11 +223,12 @@ main{
 				line-height: 1.6rem;
 				padding-inline: var(--inline-space);
 				text-align: center;
-				padding-block-end: var(--block-space);
+				padding-block-end: calc(var(--block-space)*1.5);
 			}
 
 			.article{
-				padding-block-start: var(--block-space);
+				padding-block-start: calc(var(--h2-size)*1.1);
+				padding-block-end: var(--gap);
 				font-weight: 700;
 				font-size: var(--h2-size);
 				font-family: var(--display-font);
