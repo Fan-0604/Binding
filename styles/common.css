@@ -42,9 +42,10 @@ body{
 		padding-block:var(--block-space);
 		padding-inline:var(--inline-space);
 		background-color: var(--text-color);
-		/* margin-inline-start: Var(--inline-space); */
+		margin-inline-start: calc(Var(--inline-space)/1.2);
 		position:sticky;
 		top: 4.5rem;
+		z-index: 10;
 		width: fit-content;
 	}
 }
@@ -148,6 +149,14 @@ header{
 	font-family: var(--display-font);
 	margin-block-start: Var(--gap);
 
+	#start-point{
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		inline-size: fit-content;
+		margin-inline: auto;
+	}
+
 	section{
 		h1{
 			margin-inline:var(--gap);
@@ -205,30 +214,13 @@ main{
 		}
 
 		blockquote{
-			section{
-				display: flex;
-				flex-direction: row;
-				justify-content: end;
-				margin-block-start: 0;
-			}
-
 			p{
 				font-size:calc(var(--quote-size)/1.2);
 				padding-inline: calc(var(--inline-space)/1.2);
 				padding-block: calc(var(--inline-space)*0.8);
 				background-color: var(--text-color);
 				margin-inline:0;
-				width:fit-content;
-			}
-
-			.right{
-				margin-inline-start: auto;
-				margin-inline-end: -4.5rem;
-			}
-
-			.center{
-				margin-inline-start: auto;
-				margin-inline-end: -2rem;
+				margin-block-start: var(--block-space);
 			}
 		}
 	}
@@ -322,3 +314,8 @@ footer{
   }
 }
 
+@media screen and (width > 45rem){
+	nav{
+		padding-inline: 0;
+	}
+}

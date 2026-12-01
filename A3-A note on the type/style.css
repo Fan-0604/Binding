@@ -2,6 +2,7 @@
 	--cell: 4.5rem;
 	--cell-w: calc(var(--cell) * 1.07);
 	--cell-gap: calc(var(--cell) * 0.12);
+	--special-font:"Borel";
 }
 
 nav{
@@ -158,6 +159,10 @@ main{
 			h3{
 				margin-inline-start: var(--inline-space);
 			}
+
+			p{
+				padding-inline: var(--inline-space);
+			}
 		}
 	}
 
@@ -178,10 +183,6 @@ main{
 
 		.name{
 			display: inline;
-		}
-
-		.home {
-			margin-inline-end: auto;
 		}
 
 		.article-1,.article-2,.article-3{

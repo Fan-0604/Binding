@@ -1,3 +1,7 @@
+:root{
+	--special-font:'Varela Round', sans-serif;
+}
+
 nav{
 	.article-1{
 		background-color: var(--text-color);
@@ -38,8 +42,8 @@ header{
 					color: var(--text-color);
 					background-color: var(--block-color-light);
 					margin-inline-end: 0;
-					min-width: 4.1rem;
-					max-width: 4.1rem;
+					min-width: clamp(3.2rem, 17vw, 4.1rem);
+					max-width: clamp(3.2rem, 17vw, 4.1rem);
 					padding-inline:0;
 					text-align: center;
 				}
@@ -56,17 +60,9 @@ main{
 		p{
 			font-size: var(--text-size);
 			font-family: var(--text-font);
-			padding-inline:var(--inline-space);
+			padding-inline: calc(var(--inline-space)/1.2);
 			padding-block:var(--block-space);
 			line-height: 1.9rem;
-
-			&.display{
-				font-family: var(--display-font);
-				font-size: calc(var(--h1-size)*1.2);
-				font-weight: bold;
-				text-transform: uppercase;
-				line-height: 5rem;
-			}
 
 			a{
 				text-decoration: underline;
@@ -77,8 +73,53 @@ main{
 			}
 		}
 
+		.display{
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			margin-block-end: calc(var(--block-space)*2);
+			overflow: hidden;
+
+			p{
+				font-family: var(--special-font);
+				font-weight: bold;
+				text-transform: uppercase;
+				line-height: 1.04;
+				color: var(--bg-color);
+				
+				/* https://claude.ai/share/34be0cef-ad99-4cc6-bf32-edefbc07814e */
+				font-size: clamp(var(--h1-size), 14vw, calc(var(--h1-size)*2));
+
+				&.line{
+					letter-spacing: 0.31em;
+					padding-inline-start: 0.52em;
+					transform: scaleX(1.2);
+				}
+
+				&.angle,&.mamma{
+					letter-spacing: -0.146em;
+					padding-inline-start: 0.146em;
+					transform: scaleX(1.2);
+				}
+
+				&.mamma{
+					.A{
+						letter-spacing: -0.29em;
+						margin-inline-start: -0.104em;
+						margin-inline-end: 0.125em;
+					}
+				}
+
+				&.hull{
+					letter-spacing: 1.04em;
+					padding-inline-start: 1.35em;
+				}
+			}
+		}
+
 	}
 }
+
 
 @media screen and (width > 1100px){
 	body{
@@ -130,10 +171,12 @@ main{
 			}
 
 			p{
+				padding-inline: var(--inline-space);
+
 				&.display{
-				font-size: calc(var(--h1-size)*2);
-				line-height: 7rem;
-			}
+					font-size: calc(var(--h1-size)*2);
+					line-height: 7rem;
+				}
 			}
 		}
 	}
@@ -155,10 +198,6 @@ main{
 
 		.name{
 			display: inline;
-		}
-
-		.home {
-			margin-inline-end: auto;
 		}
 
 		.article-1,.article-2,.article-3{
