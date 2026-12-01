@@ -121,83 +121,58 @@ header{
 }
 
 main{
-	background-color: var(--bg-color);
+	background-color: var(--text-color);
+	padding-block: var(--block-space);
 
 	h3{
-		margin-inline-start: calc(var(--block-space)*2);
+		margin-inline-start: var(--block-space)*2;
 		background-color: var(--text-color);
 		color:var(--block-color-light);
 		position: static;
 	}
 
 	>section{
-		&:not(.preview,.intro){
+		&:not(.preview){
 			margin-inline:calc(var(--block-space)*2);
-			margin-block-end: calc(var(--block-space)*3);
+			margin-block: calc(var(--block-space)*2);
 			background: var(--block-color-light);
 
-
 			p{
-				color: var(--text-color);
 				font-size: var(--text-size);
 				font-family: var(--display-font);
-				padding-inline:var(--inline-space);
 				line-height: 1.8rem;
 			}
 		}
 	}
 
 	.colophon,.about{
+		padding-inline: var(--inline-space);
 
-		max-inline-size: 60rem;
-		margin-inline: auto;
-
-		>section{
-			display:grid;
-			grid-template-rows: repeat(2, 1fr);
+		h2{
+			font-size: var(--h2-size);
+			font-family: var(--display-font);
+			font-weight: 600;
 			padding-block-start: calc(var(--block-space)*2);
-			padding-block-end: var(--block-space);
+		}
 
-			p{
-				&:nth-child(1){
-					background: var(--text-color);
-					color: var(--block-color-light);
-					width: fit-content;
-					margin-inline: var(--inline-space);
-					padding: var(--inline-space);
-				}
+		p{
+			padding-block-start: var(--block-space);
+			padding-block-end: calc(var(--block-space)*2);
+			width: fit-content;
+		}
 
-				&:nth-child(2){
-					font-weight: 500;
-					margin-block-start: calc(var(--block-space)*2);
-				}
+		details{
+			.less{
+				display: none;
 			}
 
+			&[open]{
+				.dots,.more{
+					display: none;
+				}
 
-		}
-	}
-
-	.colophon{
-		p{
-			&:nth-child(2){
-				line-height: 2rem;
-			}
-		}
-	}
-
-	.about{
-		p{
-			&:nth-child(2){
-				.credit{
-					display: block;
-					color: rgb(238, 154, 0);
-					padding-inline-start: calc(var(--gap)*1.4);
-					margin-block-start: 0;
-					margin-block-end: 0;
-
-					&:not(:last-child){
-						margin-block-end: var(--block-space);
-					}
+				.less {
+					display: inline;
 				}
 			}
 		}
@@ -205,55 +180,36 @@ main{
 
 	.preview{
 			display: grid;
-			justify-items: center;
-			margin-block-end: calc(var(--block-space)*2);
+			margin-inline: calc(var(--inline-space)*2);
 
-			>details{
-				inline-size: min(100%, 25rem);
+			>article{
 				background-color: var(--block-color-light);
-				/* margin-block-end: calc(var(--block-space)*3); */
-
-				summary{
-					display:flex;
-					justify-content: center;
-					list-style: none;
-					cursor: pointer;
-					background-color: var(--block-color-light);
-					padding-block-end: var(--block-space);
-
-					h3{
-						margin: 0;
-						position: static;
-					}
-				}
-
-				/* I want to make a preview screen that shows the other pages */
-				/* I asked Claude how to do it, and the I learned 'iframe' from the MDN link that claude offer. */
-				/* The claude chat link: https://claude.ai/share/2aac3bf1-230c-433e-bda4-bc8a4abe82f9 */
-				iframe{
-					display: block;
-					/* avoid the width of the 'card' overflow the screen */
-					inline-size: 100%;
-					max-inline-size: 25rem;
-					block-size: 26rem;
-					margin-inline: auto;
-					transform: scale(0.8);
-				}
 
 				a{
-					display: block;
-					inline-size: fit-content;
-					margin-inline: auto;
-					font-size: var(--text-size);
-					font-family: var(--display-font);
+					display: grid;
+					justify-items: center;
+					block-size: 100%;
 					color: var(--text-color);
-					background-color: var(--bg-color);
-					padding: var(--block-space);
-					margin-block-end: calc(var(--block-space)*3);
+
+					&:hover{
+						background-color: var(--bg-color);
+					}
 				}
 			}
-		}
 
+			h3{
+				margin: 0;
+				position: static;
+			}
+
+			p{
+				font-size: var(--text-size);
+				font-family: var(--display-font);
+				line-height: 1.8rem;
+				padding-inline: var(--inline-space);
+				padding-block: var(--block-space) calc(var(--block-space)*3);
+			}
+		}
 }
 
 @media screen and (width > 800px) {
@@ -261,12 +217,14 @@ main{
 		display: grid;
 		grid-template-columns: auto 1fr;
 		align-items: start;
+		margin: 0;
+		min-block-size: 100vh;
 	}
 
 	header{
 		zoom: 1.2;
 		align-items: flex-start;
-		margin-inline-start: calc(var(--inline-space)*4);
+		margin-inline-start: calc(var(--inline-space)*3);
 
 		section {
 			grid-template-columns: repeat(4, var(--cell-size));
@@ -274,11 +232,27 @@ main{
 	}
 
 	main{
+		min-block-size: 100vh;
 		margin-inline-start: calc(var(--inline-space)*2);
-		margin-block:calc(var(--block-space)*5); /* align with the header*/
+
+		>section{
+			&:not(.preview,.intro){
+				margin-block-start: calc(var(--inline-space)*2);
+				margin-inline: calc(var(--inline-space)*2);
+
+				p{
+					font-size: calc(var(--text-size)*1.2);
+					line-height: 2.1rem;
+				}
+			}
+		}
 
 		.colophon,.about{
-			padding-block-end: calc(var(--block-space)*2);
+			padding-block: var(--block-space);
+
+			h2{
+				font-size: calc(var(--h2-size)*1.3);
+			}
 
 			>section{
 				grid-template-rows: none;
@@ -304,9 +278,7 @@ main{
 					color: var(--block-color-light);
 				}
 			}
-
 		}
-
 	}
 }
 
