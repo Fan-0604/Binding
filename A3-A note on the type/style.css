@@ -215,11 +215,11 @@ main{
 
 		article{
 			h3{
-				margin-inline-start: calc(var(--inline-space)*1.5);
+				margin-inline-start: calc(var(--inline-space)*1.2);
 			}
 
 			p{
-				padding-inline: calc(var(--inline-space)*1.5);
+				padding-inline: calc(var(--inline-space)*1.2);
 			}
 		}
 	}

@@ -2,10 +2,6 @@
 	--cell-size: 5.2rem;
 }
 
-html{
-	overscroll-behavior: none;
-}
-
 body{
 	background-color: var(--bg-color);
 	max-inline-size: none;

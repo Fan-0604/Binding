@@ -26,6 +26,12 @@
 	--right-column: 30rem;
 }
 
+html{
+	/* I want to avoid the bounce effect when scrolling past the top or bottom of the page. */
+	/* Because the right column is black, but the body background color is orange, */
+	/* https://claude.ai/share/ed571cc7-2ce2-4ed1-88f1-9ae0c7cd22ab */
+	overscroll-behavior: none;
+}
 
 body{
 	background-color: var(--bg-color);
@@ -330,8 +336,8 @@ footer{
 		.credit{
 			font-family: var(--display-font);
 			margin-block-start: calc(var(--block-space)*5);
-			margin-block-end: calc(var(--block-space)*4);
-			margin-inline: var(--gap);
+			margin-block-end: calc(var(--block-space)*3);
+			margin-inline: 0;
 
 			h1{
 				font-size: calc(var(--h1-size)*1);
@@ -352,14 +358,14 @@ footer{
 
 }
 
-@media screen and (width > 1200px){
+@media screen and (width > 1100px){
 	#Appendix{
 		h3{
-			margin-inline-start: calc(var(--inline-space)*1.5);
+			margin-inline-start: calc(var(--inline-space)*1.2);
 		}
 
 		li{
-			margin-inline: calc(var(--gap)*1.5);
+			margin-inline: var(--gap);
 		}
 	}
 }
