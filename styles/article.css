@@ -190,10 +190,7 @@ main{
 
 			a{
 				text-decoration: underline;
-
-				&:hover{
-					color: var(--link);
-				}
+				color: var(--link);
 			}
 		}
 	}
@@ -384,6 +381,14 @@ footer{
 
 			p{
 				padding-inline: calc(var(--inline-space)*1.2);
+
+				a{
+				color: var(--text-color);
+
+				&:hover{
+					color: var(--link);
+				}
+			}
 			}
 		}
 	}

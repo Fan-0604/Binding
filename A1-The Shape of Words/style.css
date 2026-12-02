@@ -59,7 +59,7 @@ main{
 				color: var(--bg-color);
 
 				/* https://claude.ai/share/34be0cef-ad99-4cc6-bf32-edefbc07814e */
-				font-size: clamp(var(--h1-size), 14vw, calc(var(--h1-size)*2));
+				font-size: clamp(var(--h1-size), 13vw, calc(var(--h1-size)*2));
 
 				&.line{
 					letter-spacing: 0.31em;
@@ -68,7 +68,7 @@ main{
 				}
 
 				&.angle,&.mamma{
-					letter-spacing: -0.146em;
+					letter-spacing: -0.15em;
 					padding-inline-start: 0.146em;
 					transform: scaleX(1.2);
 				}
@@ -87,5 +87,105 @@ main{
 				}
 			}
 		}
+	}
+}
+
+/* .word{
+	background-color: var(--text-color);
+	color: var(--bg-color);
+	padding-block: 0.8em;
+	margin-inline: var(--inline-space);
+	margin-block: calc(var(--block-space)*4);
+	overflow: clip;
+
+	display: flex;
+	justify-content: center;
+	font-family: var(--display-font);
+	font-size: clamp(2.5rem, 12vw, 6rem);
+	font-weight: 800;
+	text-transform: uppercase;
+	line-height: 1;
+	view-timeline-name: --word;
+
+	span{
+		display: grid;
+		place-items: center;
+
+		animation: to-cells linear both;
+		animation-timeline: --word;
+		animation-range: entry 80% cover 60%;
+	}
+
+	.w{
+		transform: scaleX(0.9);
+		transform-origin: right center;
+	}
+}
+
+@keyframes to-cells{
+	from{
+		margin-inline: -0.09em;
+		min-inline-size: 0;
+		block-size: 1em;
+		background-color: var(--block-color-light);
+		color: var(--bg-color);
+	}
+	to{
+		margin-inline: 0.12em;
+		min-inline-size: 1.3em;
+		block-size: 1.3em;
+		background-color: var(--block-color-light);
+		color: var(--bg-color);
+	}
+} */
+
+.word{
+	background-color: var(--block-color-light);
+	color: var(--bg-color);
+	padding-block: 0.8em;
+	margin-inline: var(--inline-space);
+	margin-block: calc(var(--block-space)*4);
+	overflow: clip;
+
+	display: flex;
+	justify-content: center;
+	font-family: var(--display-font);
+	font-size: clamp(2.5rem, 12vw, 6rem);
+	font-weight: 800;
+	text-transform: uppercase;
+	line-height: 1;
+	view-timeline-name: --word;
+
+	span{
+		display: grid;
+		place-items: center;
+
+		animation: to-cells linear both;
+		animation-timeline: --word;
+		animation-range: entry 70% cover 50%;
+	}
+
+	.w{
+		transform: scaleX(0.85);
+		transform-origin: right center;
+	}
+}
+
+@keyframes to-cells{
+	from{
+		margin-inline: -0.09em;
+		min-inline-size: 0;
+		block-size: 1em;
+		background-color: var(--text-color);
+		color: var(--bg-color);
+		padding-inline: 0.1em;
+	}
+	to{
+		margin-inline: 0.2em;
+		min-inline-size: 1.3em;
+		block-size: 1.3em;
+		background-color: var(--text-color);
+		color: var(--bg-color);
+		padding-inline: 0.1em;
 	}
 }
