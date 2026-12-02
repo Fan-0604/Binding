@@ -129,43 +129,6 @@ main{
 		margin-block-start: 0; /* override the margin from mobile css */
 	}
 
-	main{
-		margin-block-start: calc(var(--block-space)*1.5);
-		margin-block-end: calc(var(--block-space)*3);
-		margin-inline-start: calc(var(--inline-space)*3.5);
-		margin-inline-end: calc(var(--inline-space)*2);
-
-		.credit{
-			zoom: 1.25;
-			margin-block-start: 0;
-			margin-inline: 0;
-
-			h1{
-				font-size: calc(var(--h1-size)/1.1);
-				padding-block-end: calc(var(--block-space)*2.4);
-				margin-block-end: calc(var(--block-space)*2);
-			}
-
-			h2{
-				padding-block-end: calc(var(--block-space)/1.5);
-
-				&:hover{
-					color: var(--block-color-light);
-				}
-			}
-		}
-
-		article{
-			h3{
-				margin-inline-start: calc(var(--inline-space)*1.5);
-			}
-
-			p{
-				padding-inline: calc(var(--inline-space)*1.5);
-			}
-		}
-	}
-
 	nav{
 		grid-column: 1 / -1;
 		padding-inline: calc(var(--inline-space)*2);
@@ -220,6 +183,43 @@ main{
 			&:hover{
 				color: var(--block-color-light);
 				background-color: var(--text-color);
+			}
+		}
+	}
+
+	main{
+		margin-block-start: calc(var(--block-space)*1.5);
+		margin-block-end: calc(var(--block-space)*3);
+		margin-inline-start: calc(var(--inline-space)*3.5);
+		margin-inline-end: calc(var(--inline-space)*2);
+
+		.credit{
+			zoom: 1.25;
+			margin-block-start: 0;
+			margin-inline: 0;
+
+			h1{
+				font-size: calc(var(--h1-size)/1.1);
+				padding-block-end: calc(var(--block-space)*2.4);
+				margin-block-end: calc(var(--block-space)*2);
+			}
+
+			h2{
+				padding-block-end: calc(var(--block-space)/1.5);
+
+				&:hover{
+					color: var(--block-color-light);
+				}
+			}
+		}
+
+		article{
+			h3{
+				margin-inline-start: calc(var(--inline-space)*1.5);
+			}
+
+			p{
+				padding-inline: calc(var(--inline-space)*1.5);
 			}
 		}
 	}

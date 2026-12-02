@@ -319,3 +319,15 @@ footer{
 		padding-inline: 0;
 	}
 }
+
+@media screen and (width > 1200px){
+	#Appendix{
+		h3{
+			margin-inline-start: calc(var(--inline-space)*1.5);
+		}
+
+		li{
+			margin-inline: calc(var(--gap)*1.5);
+		}
+	}
+}
