@@ -29,7 +29,7 @@ header{
 		.as{
 			display:flex;
 			justify-content: center;
-			margin-inline-start: 0.7rem; /* align with the box of 'dis' */
+			margin-inline-start: 6.2rem; /* align with the box of 'dis' */
 
 			h1:nth-child(2){
 				color: var(--text-color);
@@ -171,7 +171,7 @@ main{
 	header{
 		position: sticky;
 		inset-block-start: 7rem;
-		margin-inline-start: calc(var(--inline-space)*1.2);
+		margin-inline-start: calc(var(--inline-space)*1.6);
 		margin-block-start: 1.5rem;
 		zoom: 1.25;
 
@@ -192,7 +192,6 @@ main{
 			padding-block: calc(var(--block-space)*1.6);
 			inline-size: fit-content;
 			margin-block-start: var(--block-space);
-			margin-inline-start: var(--gap);
 
 			&:hover{
 				color: var(--block-color-light);
