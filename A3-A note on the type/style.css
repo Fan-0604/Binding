@@ -157,11 +157,11 @@ main{
 
 		article{
 			h3{
-				margin-inline-start: var(--inline-space);
+				margin-inline-start: calc(var(--inline-space)*1.5);
 			}
 
 			p{
-				padding-inline: var(--inline-space);
+				padding-inline: calc(var(--inline-space)*1.5);
 			}
 		}
 	}

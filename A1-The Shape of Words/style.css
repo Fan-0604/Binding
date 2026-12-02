@@ -86,7 +86,7 @@ main{
 				text-transform: uppercase;
 				line-height: 1.04;
 				color: var(--bg-color);
-				
+
 				/* https://claude.ai/share/34be0cef-ad99-4cc6-bf32-edefbc07814e */
 				font-size: clamp(var(--h1-size), 14vw, calc(var(--h1-size)*2));
 
@@ -167,11 +167,11 @@ main{
 
 		article{
 			h3{
-				margin-inline-start: var(--inline-space);
+				margin-inline-start: calc(var(--inline-space)*1.5);
 			}
 
 			p{
-				padding-inline: var(--inline-space);
+				padding-inline: calc(var(--inline-space)*1.5);
 
 				&.display{
 					font-size: calc(var(--h1-size)*2);
