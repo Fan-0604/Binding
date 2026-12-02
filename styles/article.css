@@ -246,6 +246,20 @@ footer{
 @media screen and (width > 720px){
 	nav{
 		padding-inline: 0;
+
+		.num{
+			display: none;
+		}
+
+		.name{
+			display: inline;
+		}
+
+		.article-1,.article-2,.article-3{
+			inline-size: auto;
+			padding-inline: calc(var(--inline-space)*1.5);
+		}
+
 	}
 
 	header{
@@ -302,14 +316,6 @@ footer{
 			display: grid;
 			grid-template-columns: calc(var(--right-column) + var(--inline-space)*1.2 - var(--gap)) repeat(3, 1fr);
 			gap: calc(var(--gap)*2);
-		}
-
-		.num{
-			display: none;
-		}
-
-		.name{
-			display: inline;
 		}
 
 		.article-1,.article-2,.article-3{
