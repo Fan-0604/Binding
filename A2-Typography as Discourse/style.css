@@ -3,15 +3,6 @@ nav{
 		background-color: var(--text-color);
 		color:var(--block-color-light);
 	}
-
-	ol {
-		li:not(.home) {
-			&:hover {
-				color: var(--block-color-light);
-				background-color: var(--text-color);
-			}
-		}
-	}
 }
 
 header{
@@ -62,147 +53,13 @@ header{
 	}
 }
 
-main{
-	article{
-		h3{
-				background-color: var(--text-color);
-			}
-
-		p{
-			font-size: var(--text-size);
-			font-family: var(--text-font);
-			padding-inline:var(--inline-space);
-			padding-block:var(--block-space);
-			line-height: 1.9rem;
-
-			a{
-				text-decoration: underline;
-
-				&:hover{
-					color: var(--link);
-				}
-			}
-		}
-
-	}
-}
-
 @media screen and (width > 1100px){
-	body{
-		display:grid;
-		grid-template-columns: var(--right-column) minmax(0,1fr);
-		align-items: start;
-		margin-block: 0;
-		max-inline-size: none;
-		margin-inline: 0;
-
-		h3{
-			top: 7rem;
-		}
-	}
-
-
-	blockquote{
-		margin-block-start: 0; /* override the margin from mobile css */
-	}
-
-	nav{
-		grid-column: 1 / -1;
-		padding-inline: calc(var(--inline-space)*2);
-		padding-block: calc(Var(--block-space)*2.5);
-
-		ol{
-			display: grid;
-			grid-template-columns: calc(var(--right-column) + var(--inline-space)*1.2 - var(--gap)) repeat(3, 1fr);
-			gap: calc(var(--gap)*2);
-		}
-
-		.num{
-			display: none;
-		}
-
-		.name{
-			display: inline;
-		}
-
-		.article-1,.article-2,.article-3{
-			flex: none;
-			inline-size: auto;
-		}
-	}
-
 	header{
-		position: sticky;
-		inset-block-start: 7rem;
 		margin-inline-start: calc(var(--inline-space)*1.6);
-		margin-block-start: 1.5rem;
 		zoom: 1.25;
 
-		.credit{
-				justify-content: start;
-				zoom: 1.2;
-			}
-
-		.top-desktop {
-			display: flex;
-			font-family: var(--display-font);
-			font-size: calc(var(--h1-size)/1.8);
-			font-weight: 600;
-			text-transform: uppercase;
-			color: var(--text-color);
-			background-color: var(--block-color-light);
-			padding-inline: var(--inline-space);
-			padding-block: calc(var(--block-space)*1.6);
-			inline-size: fit-content;
-			margin-block-start: var(--block-space);
-
-			&:hover{
-				color: var(--block-color-light);
-				background-color: var(--text-color);
-			}
-		}
-	}
-
-	main{
-		margin-block-start: calc(var(--block-space)*1.5);
-		margin-block-end: calc(var(--block-space)*3);
-		margin-inline-start: calc(var(--inline-space)*3.5);
-		margin-inline-end: calc(var(--inline-space)*2);
-
-		.credit{
-			zoom: 1.25;
-			margin-block-start: 0;
-			margin-inline: 0;
-
-			h1{
-				font-size: calc(var(--h1-size)/1.1);
-				padding-block-end: calc(var(--block-space)*2.4);
-				margin-block-end: calc(var(--block-space)*2);
-			}
-
-			h2{
-				padding-block-end: calc(var(--block-space)/1.5);
-
-				&:hover{
-					color: var(--block-color-light);
-				}
-			}
-		}
-
-		article{
-			h3{
-				margin-inline-start: calc(var(--inline-space)*1.2);
-			}
-
-			p{
-				padding-inline: calc(var(--inline-space)*1.2);
-			}
-		}
-	}
-
-	footer{
-		.top-mobile{
-			display: none;
+		.top-desktop{
+			margin-inline-start: 0;
 		}
 	}
 }
