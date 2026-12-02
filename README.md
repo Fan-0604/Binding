@@ -13,6 +13,9 @@ Demo/template for our [third projects](https://typography-interaction-2627.githu
 
 Type in Motion
 The concept behind this project is to explore how typography can shape the way we read and experience language through an typographic crossword. The website connects three articles through shared ideas of form, voice, and system, using the crossword as a visual language to bring these ideas together.
+
 The landing page establishes this visual identity through a combination of yellow, black, and cream, creating a bold and consistent visual system. On the left, the four letter cells spelling out "TYPE IN MOTION" continuously shift positions through a looping GIF, introducing movement into the composition and reflecting the project's title. On the right, three article cards are organized around the keywords Form, Voice, and System, connecting each text to its central idea and providing a clear way to navigate the website.
+
 This concept extends to the individual article headers, where the arrangement of letters is designed in response to each article's title and content. Although each header has its own composition, they share the same crossword-inspired visual language, allowing the typography to express different ideas while maintaining a consistent identity across the website. Set in Syne and Source Sans 3, the typography creates a balance between visual expression and readability.
+
 On mobile, the two-column landing page transforms into a vertical layout, allowing the animated title and article cards to maintain their visual presence while adapting to a narrower screen. Through these design decisions, the project explores how typography can move beyond presenting information to become an active part of the reading experience.
