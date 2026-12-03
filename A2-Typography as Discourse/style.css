@@ -230,6 +230,7 @@ header{
 		mix-blend-mode: multiply;
 		justify-self: start;
 		align-self: end;
+		margin-inline-start: 0.3em;
 	}
 
 	.miss{
@@ -237,6 +238,7 @@ header{
 		backdrop-filter: invert(1);
 		justify-self: end;
 		align-self: start;
+		margin-inline-end: 0.3em;
 	}
 }
 
