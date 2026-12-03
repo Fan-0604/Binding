@@ -47,9 +47,16 @@ body{
 		background-color: var(--text-color);
 		margin-inline-start: calc(Var(--inline-space)/1.2);
 		position:sticky;
+
+		/*stick under the main nav*/
 		top: 4.5rem;
 		z-index: 10;
 		width: fit-content;
+	}
+
+	:focus-visible{
+		outline: 0.2rem solid var(--text-color);
+		outline-offset: 0.2rem;
 	}
 }
 
@@ -65,6 +72,7 @@ main{
 @media screen and (width > 1100px){
 	#Appendix{
 		h3{
+			top: 7rem;
 			margin-inline-start: calc(var(--inline-space)*1.2);
 		}
 
@@ -78,7 +86,18 @@ main{
 /* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-color-scheme */
 /* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/filter-function/invert */
 @media (prefers-color-scheme: dark) {
-  html {
-    filter: invert(1);
-  }
+	html{
+		filter: invert(1) sepia(0.4);
+	}
+}
+
+
+/* I change the cream and text-color into black and white, and change the orange into grey to avoid some element's color mixed with the background */
+@media (prefers-contrast: more){
+	:root{
+		--bg-color: #ffffff;
+		--block-color-light: #e0e0e0;
+		--text-color: #000000;
+		--link: #000000;
+	}
 }

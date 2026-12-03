@@ -1,6 +1,7 @@
 body{
 	max-inline-size: 45rem;
 	margin-inline: auto;
+	margin-block-end:0;
 }
 
 blockquote{
@@ -9,28 +10,23 @@ blockquote{
 	font-weight: 700;
 	line-height: 2.5rem;
 	margin-block:calc(var(--block-space)*3);
-	margin-inline:var(--inline-space);
 	color:var(--block-color-light);
-	width: fit-content;
-
-	&.first-quote{
-		background-color: var(--text-color);
-		padding: var(--inline-space);
-		margin-inline: 0;
-	}
-}
-
-em{
-	font-weight: 600;
-	text-transform: uppercase;
-	padding-inline: 0.4rem;
-	white-space: nowrap;
-	background-color: var(--bg-color);
-	color:var(--text-color);
+	background-color: var(--text-color);
+	padding: var(--inline-space);
 }
 
 strong{
+	font-weight: 600;
+	background-color: var(--bg-color);
+	color:var(--text-color);
+	padding-inline: var(--gap);
+	line-height: 2.2rem;
+}
+
+em{
 	font-weight: 700;
+	text-transform: uppercase;
+	color: rgb(236, 153, 0);
 }
 
 nav{
@@ -39,13 +35,13 @@ nav{
 	font-weight: 500;
 	width: 100%;
 	position: sticky;
-	top:0;
+	top: 0;
 	z-index: 100;
 	padding-inline: Var(--gap);
 	background-color: var(--bg-color);
 	padding-block: Var(--gap);
 
-	ol {
+	ol{
 		display: flex;
 		gap: Var(--gap);
 		align-items: stretch;
@@ -58,27 +54,27 @@ nav{
 		}
 	}
 
-	.home {
+	.home{
 		flex: 1;
 		min-inline-size: 4rem;
 		position: relative;
 
 
-		a {
+		a{
 			position: absolute;
 			inset: 0;
 		}
 
-		svg {
+		svg{
 			display: block;
 			inline-size: 100%;
 			block-size: 100%;
 
-			.light {
+			.light{
 				fill: var(--block-color-light);
-			 }
+			}
 
-			.dark  {
+			.dark{
 				fill: var(--text-color);
 			}
 		}
@@ -94,6 +90,7 @@ nav{
 
 	}
 
+	/* the article nav shows number when the screen is small, and it switch to full name on the wider screen*/
 	.name{
 		display: none;
 		font-weight: 600;
@@ -170,17 +167,6 @@ main{
 			}
 		}
 
-		blockquote{
-			p{
-				font-size:calc(var(--quote-size)/1.2);
-				padding-inline: calc(var(--inline-space)/1.2);
-				padding-block: calc(var(--inline-space)*0.8);
-				background-color: var(--text-color);
-				margin-inline:0;
-				margin-block-start: var(--block-space);
-			}
-		}
-
 		p{
 			font-size: var(--text-size);
 			font-family: var(--text-font);
@@ -228,17 +214,20 @@ footer{
 	a{
 		display: flex;
 		flex-direction: row;
-		font-weight: 600;
+		font-weight: 700;
 		font-family: var(--display-font);
 		font-size: calc(var(--h1-size)/1.8);
 		text-transform: uppercase;
-		color: var(--block-color-light);
+		color: var(--text-color);
 		padding-inline:var(--inline-space);
 		padding-block:calc(var(--block-space)*1.6);
-		background-color: var(--text-color);
-		width: fit-content;
+		background-color: var(--bg-color);
+
 	}
 }
+
+/* I want to avoid a double margin on mobile, so the article boxes have no margin.*/
+/* but it is hard to read when the screen >than 720, I added a breakpoint to adds margins and adjusts the proportions.*/
 
 @media screen and (width > 720px){
 	nav{

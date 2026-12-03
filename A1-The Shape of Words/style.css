@@ -1,5 +1,6 @@
 :root{
 	--special-font:'Varela Round', sans-serif;
+	--google-font:'Google Sans Flex', sans-serif;
 }
 
 nav{
@@ -42,150 +43,160 @@ header{
 		}
 }
 
-main{
-	article{
-		.display{
-			display: flex;
-			flex-direction: column;
-			align-items: center;
-			margin-block-end: calc(var(--block-space)*2);
-			overflow: hidden;
+/* first animation */
+/* I added 'overflow: clip' in all the animation to avoid the display content overflow the screen when the screen narrowed down */
+/* I tried to use hidden at first, it stopped some of the scroll animations, so I change to clip */
 
-			p{
-				font-family: var(--special-font);
-				font-weight: bold;
-				text-transform: uppercase;
-				line-height: 1.04;
-				color: var(--bg-color);
-
-				/* https://claude.ai/share/34be0cef-ad99-4cc6-bf32-edefbc07814e */
-				font-size: clamp(var(--h1-size), 13vw, calc(var(--h1-size)*2));
-
-				&.line{
-					letter-spacing: 0.31em;
-					padding-inline-start: 0.52em;
-					transform: scaleX(1.2);
-				}
-
-				&.angle,&.mamma{
-					letter-spacing: -0.15em;
-					padding-inline-start: 0.146em;
-					transform: scaleX(1.2);
-				}
-
-				&.mamma{
-					.A{
-						letter-spacing: -0.29em;
-						margin-inline-start: -0.104em;
-						margin-inline-end: 0.125em;
-					}
-				}
-
-				&.hull{
-					letter-spacing: 1.04em;
-					padding-inline-start: 1.35em;
-				}
-			}
-		}
-	}
-}
-
-/* .word{
-	background-color: var(--text-color);
-	color: var(--bg-color);
-	padding-block: 0.8em;
-	margin-inline: var(--inline-space);
+.display{
+	display: flex;
+	justify-content: center;
 	margin-block: calc(var(--block-space)*4);
 	overflow: clip;
 
+	.left{
+		font-family: var(--special-font);
+		font-weight: bold;
+		line-height: 1.04;
+		color: var(--bg-color);
+		font-size: clamp(var(--h1-size), 14vw, calc(var(--h1-size)*2.5));
+		letter-spacing: -0.15em;
+		padding: 0;
+		transform: scaleX(1.2);
+		view-timeline-name: --left;
+	}
+
+	/* my animation was not working as I want, so I asked claude for help */
+	/* https://claude.ai/share/33581fbd-fa78-4b55-bf62-3f288cf08c33 */
+	/* What I learned: I didn't wrote animation-fill-mode, so the appear order of the animation didn't work as I want.
+		And I tried all the mode to see the differences and finally used both since I want they appear one by one in order.*/
+	.right{
+		animation-name: show;
+		animation-timing-function: linear;
+		animation-fill-mode: both;
+		animation-timeline: --left;
+		animation-range: cover 35% cover 40%;
+	}
+
+	.horizontal{
+		display: inline-block;
+		inline-size: 0;
+		margin-inline-start: -0.15em;
+		margin-inline-end: 0.15em;
+		animation-name: show;
+		animation-timing-function: linear;
+		animation-fill-mode: both;
+		animation-timeline: --left;
+		animation-range: cover 45% cover 50%;
+	}
+}
+
+@keyframes show{
+	from{
+		opacity: 0;
+	}
+}
+
+/* second & third animation */
+.word,.brand{
+	padding-block: 0.8em;
+	margin-inline: var(--inline-space);
 	display: flex;
 	justify-content: center;
 	font-family: var(--display-font);
-	font-size: clamp(2.5rem, 12vw, 6rem);
-	font-weight: 800;
-	text-transform: uppercase;
 	line-height: 1;
-	view-timeline-name: --word;
 
 	span{
 		display: grid;
 		place-items: center;
-
-		animation: to-cells linear both;
-		animation-timeline: --word;
-		animation-range: entry 80% cover 60%;
-	}
-
-	.w{
-		transform: scaleX(0.9);
-		transform-origin: right center;
 	}
 }
-
-@keyframes to-cells{
-	from{
-		margin-inline: -0.09em;
-		min-inline-size: 0;
-		block-size: 1em;
-		background-color: var(--block-color-light);
-		color: var(--bg-color);
-	}
-	to{
-		margin-inline: 0.12em;
-		min-inline-size: 1.3em;
-		block-size: 1.3em;
-		background-color: var(--block-color-light);
-		color: var(--bg-color);
-	}
-} */
 
 .word{
-	background-color: var(--block-color-light);
-	color: var(--bg-color);
-	padding-block: 0.8em;
-	margin-inline: var(--inline-space);
-	margin-block: calc(var(--block-space)*4);
 	overflow: clip;
-
-	display: flex;
-	justify-content: center;
-	font-family: var(--display-font);
-	font-size: clamp(2.5rem, 12vw, 6rem);
+	font-size: clamp(1.5rem, 12vw, 6rem);
 	font-weight: 800;
 	text-transform: uppercase;
-	line-height: 1;
+	margin-block: calc(var(--block-space)*4);
 	view-timeline-name: --word;
 
 	span{
-		display: grid;
-		place-items: center;
-
-		animation: to-cells linear both;
+		background-color: var(--text-color);
+		color: var(--bg-color);
+		padding-inline: 0.1em;
+		animation-name: space;
+		animation-timing-function: linear;
+		animation-fill-mode: both;
 		animation-timeline: --word;
 		animation-range: entry 70% cover 50%;
+
+		/* when I narrowed the scrren, this elements overflow the box, I tried to lower the font size but it didn't working. */
+		/* https://claude.ai/share/33581fbd-fa78-4b55-bf62-3f288cf08c33 */
+		/* What I learned: every item start with flex-shrink: 1 as a default, so I should write flex-shrink: 0 to override this rule */
+		flex-shrink: 0;
 	}
 
+	/* the letter w is more wider tha other letter, I narrowed it to make the whole element look more balance */
 	.w{
 		transform: scaleX(0.85);
 		transform-origin: right center;
 	}
 }
 
-@keyframes to-cells{
+@keyframes space{
 	from{
 		margin-inline: -0.09em;
 		min-inline-size: 0;
 		block-size: 1em;
-		background-color: var(--text-color);
-		color: var(--bg-color);
-		padding-inline: 0.1em;
 	}
 	to{
-		margin-inline: 0.2em;
+		margin-inline: 0.1em;
 		min-inline-size: 1.3em;
 		block-size: 1.3em;
-		background-color: var(--text-color);
-		color: var(--bg-color);
-		padding-inline: 0.1em;
+	}
+}
+
+.brand{
+	font-size: clamp(1.2rem, 14vw, 8rem);
+	font-family: var(--google-font);
+	font-weight: 700;
+	margin-block: calc(var(--block-space)*2);
+	view-timeline-name: --brand;
+
+	.i{
+		overflow: clip;
+		animation-name: grow-in ;
+		animation-timing-function: linear;
+		animation-fill-mode: both;
+		animation-timeline: --brand;
+		animation-range: cover 40% cover 60%;
+	}
+}
+
+@keyframes grow-in{
+	from{
+		max-inline-size: 0;
+		opacity: 0;
+	}
+	to{
+		max-inline-size: 1em;
+		opacity: 1;
+	}
+}
+
+@media(prefers-reduced-motion: reduce){
+	.display .right,.display .horizontal,.word span, .brand .i{
+		animation: none;
+	}
+}
+
+@media screen and (width > 720px){
+	.display{
+		.right{
+			animation-range: cover 40% cover 45%;
+		}
+
+		.horizontal{
+			animation-range: cover 45% cover 65%;
+		}
 	}
 }

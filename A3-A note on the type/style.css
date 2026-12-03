@@ -2,7 +2,7 @@
 	--cell: 4.5rem;
 	--cell-w: calc(var(--cell) * 1.07);
 	--cell-gap: calc(var(--cell) * 0.12);
-	--special-font:"Borel", cursive;
+	--special-font: 'Recursive', sans-serif;
 }
 
 nav{
@@ -17,7 +17,6 @@ header{
 		display: grid;
 		grid-auto-rows: var(--cell);
 		gap: var(--cell-gap);
-		width: fit-content;
 
 		.on {
 			h1{
@@ -43,6 +42,7 @@ header{
 			gap: var(--cell-gap);
 			margin-inline: var(--gap);
 
+			/* I want to used cream cells to fill the empty space in the grid */
 			background: repeating-linear-gradient(
 				to right,
 				var(--block-color-light) 0 var(--cell-w),
@@ -66,21 +66,150 @@ header{
 	}
 }
 
-.special{
-	display:block;
-	font-family: var(--special-font);
+.data{
+	font-size: calc(var(--text-size)*1.1);
+	font-weight: 700;
+	background-color: var(--text-color);
+	color: var(--bg-color);
+	margin-inline: calc(var(--inline-space)*1.2);
+	margin-block: var(--block-space);
 }
 
-.italic{
-	font-style: italic;
-	font-family: var(--special-font);
+/* first animation */
+.meta{
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	align-items: center;
+	justify-items: center;
+	gap: var(--inline-space);
+	margin-block: calc(var(--block-space)*6);
+
+	.sample{
+		font-family: var(--special-font);
+		font-size: clamp(4rem, 13vw, 9rem);
+		color: var(--bg-color);
+		line-height: 1;
+		padding: 0;
+
+		/* I wanted to show how MetaFont changes a font with parameters, so I used Recursive,
+			since my text font or display font are not a variable font. It's weight and slant can change continuously,
+			and here they follow --w and --s. */
+		/* https://developer.mozilla.org/en-US/docs/Web/CSS/font-variation-settings */
+		/* https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_fonts/Variable_fonts_guide */
+		font-variation-settings: 'wght' 400, 'slnt' 0;
+
+		animation-name: params;
+		animation-timing-function: linear;
+		animation-fill-mode: both;
+		animation-timeline: view();
+		animation-range: cover 20% cover 60%;
+	}
+
+	.params{
+		font-family: var(--special-font);
+
+		dt{
+			font-size: var(--text-size);
+			text-transform: uppercase;
+			padding-block-start:0.3em;
+			opacity: 0.7;
+		}
+
+		dd{
+			font-size: var(--h2-size);
+			font-weight: 700;
+			margin-block-end: var(--block-space);
+		}
+	}
 }
 
+@keyframes params{
+	50%{
+		font-variation-settings: 'wght' 900, 'slnt' 0;
+	}
+	100%{
+		font-variation-settings: 'wght' 900, 'slnt' -10;
+	}
+}
+
+/* second animation */
+.matters{
+	display: grid;
+	place-items: center;
+	padding-block: 6em;
+	overflow: clip;
+	font-family: var(--display-font);
+	font-weight: 800;
+	text-transform: uppercase;
+	line-height: 1;
+	view-timeline-name: --matters;
+
+	p{
+		grid-column: 1;
+		grid-row: 1;
+		padding: 0;
+		font: inherit;
+		line-height: 1;
+	}
+
+	.fact{
+		font-size: clamp(3rem, 12vw, 6rem);
+		color: var(--text-color);
+		z-index: 1;
+	}
+
+	.near{
+		font-size: clamp(1rem, 6vw, 2rem);
+		color: var(--text-color);
+		opacity: 0.55;
+		animation: appear ease-out both;
+		animation-timeline: --matters;
+		animation-range: cover 35% cover 50%;
+	}
+
+	.far{
+		font-size: clamp(0.9rem, 6vw, 1.8rem);
+		color: var(--link);
+		opacity: 0.6;
+		animation: appear ease-out both;
+		animation-timeline: --matters;
+		animation-range: cover 40% cover 55%;
+	}
+
+	.people{
+		translate: -12vw -6vw;
+	}
+
+	.equipment{
+		translate: 12vw 6vw;
+	}
+
+	.history{
+		translate: 15vw -8vw;
+	}
+
+	.context{
+		translate: -20vw -1vw;
+	}
+}
+
+@keyframes appear{
+	from{
+		opacity: 0;
+		scale: 0.8;
+	}
+}
 
 @media screen and (width > 1100px){
 	header{
 		.top-desktop {
 			margin-block-start: calc(var(--block-space)*2.5);
 		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce){
+	.matters .near,.matters .far,.meta .sample{
+		animation: none;
 	}
 }

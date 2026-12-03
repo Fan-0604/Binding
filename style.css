@@ -185,6 +185,10 @@ main{
 				display: none;
 			}
 		}
+		/* Since my landing page's main area is black, so the focus outline turns orange there to stay visible. */
+		:focus-visible{
+			outline-color: var(--bg-color);
+		}
 	}
 
 	.preview{
